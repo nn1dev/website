@@ -71,5 +71,12 @@
       "src": "./gallery/rehan-2.jpg",
       "caption": "\"Don't lose your head\" by Rehan Butt"
     }
+  ],
+  "videos": [
+    {
+      "youtubeId": "NIlcnI9EIqA",
+      "poster": "./posters/mitch-and-paul.jpg",
+      "caption": "\"Solving for Y: The XY Problem in Practice\" by Mitchell Nortje and Paul Dolby"
+    }
   ]
 }
