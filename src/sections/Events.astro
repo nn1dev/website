@@ -21,9 +21,9 @@ const [allFeedback, members] = await Promise.all([
 const eventsUpcoming = events
   .filter(({ data }) => isUpcoming(data.dateStart))
   .map((event) => {
-    const speakers = event.data.speakers
-      .map(({ id }) => members.find((member) => member.id === id))
-      .filter((member) => member !== undefined);
+    const speakers = members.filter((m) =>
+      event.data.speakers.some((s) => s.id === m.id),
+    );
 
     return { ...event, speakers };
   });

@@ -1,6 +1,6 @@
 import { defineConfig, envField, fontProviders } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
-import sentry from "@sentry/astro";
+import sentry from "@sentry/astro/integration";
 import fs from "node:fs";
 import path from "node:path";
 
