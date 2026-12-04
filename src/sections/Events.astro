@@ -13,9 +13,20 @@ const events = (await getCollection("events"))
   )
   .sort((a, b) => parseInt(b.id) - parseInt(a.id));
 
-const allFeedback = await getCollection("feedback");
+const [allFeedback, members] = await Promise.all([
+  getCollection("feedback"),
+  getCollection("members"),
+]);
 
-const eventsUpcoming = events.filter((e) => isUpcoming(e.data.dateStart));
+const eventsUpcoming = events
+  .filter(({ data }) => isUpcoming(data.dateStart))
+  .map((event) => {
+    const speakers = event.data.speakers
+      .map(({ id }) => members.find((member) => member.id === id))
+      .filter((member) => member !== undefined);
+
+    return { ...event, speakers };
+  });
 const eventsPast = events.filter((e) => !isUpcoming(e.data.dateStart));
 
 const formatTime = (date: Date) =>
@@ -48,6 +59,7 @@ const formatTime = (date: Date) =>
               ({
                 id,
                 data: { id: eventId, name, description, dateStart, location },
+                speakers,
               }) => (
                 <a
                   href={`/events/${id}`}
@@ -110,6 +122,25 @@ const formatTime = (date: Date) =>
                         FREE
                       </li>
                     </ul>
+                    {speakers.length > 0 && (
+                      <ul class="events__speakers">
+                        {speakers.map(({ data: { name, role, image } }) => (
+                          <li class="events__speaker">
+                            <Image
+                              src={image}
+                              alt=""
+                              width="112"
+                              height="112"
+                              class="events__speaker-image"
+                            />
+                            <div class="events__speaker-info">
+                              <p class="events__speaker-name">{name}</p>
+                              <p class="events__speaker-role">{role}</p>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     <p class="events__more" aria-hidden="true">
                       Read more »
                     </p>
@@ -253,7 +284,7 @@ const formatTime = (date: Date) =>
       })),
     })}
     is:inline
-  ></script>
+  />
 )}
 
 <style>
@@ -401,6 +432,24 @@ const formatTime = (date: Date) =>
     flex-shrink: 0;
   }
 
+  .events__speakers {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: calc(var(--lh) * 0.75) var(--lh);
+    align-items: start;
+  }
+
+  .events__speaker-role {
+    font-size: 13px;
+    color: var(--color-fg-dim);
+    line-height: 0.75lh;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
   .events__more {
     color: var(--color-accent);
     text-decoration: underline;
@@ -503,13 +552,15 @@ const formatTime = (date: Date) =>
     flex-grow: 1;
   }
 
-  .feedback__item-author {
+  .feedback__item-author,
+  .events__speaker {
     display: flex;
     flex-direction: row;
     gap: 0.5lh;
   }
 
-  .feedback__item-author-image {
+  .feedback__item-author-image,
+  .events__speaker-image {
     width: 2lh;
     height: 2lh;
     object-fit: cover;
@@ -517,7 +568,8 @@ const formatTime = (date: Date) =>
     box-shadow: 0 0 0 4px var(--color-border);
   }
 
-  .feedback__item-author-info {
+  .feedback__item-author-info,
+  .events__speaker-info {
     min-width: 1px;
     flex-grow: 1;
     display: flex;
@@ -525,7 +577,8 @@ const formatTime = (date: Date) =>
     justify-content: center;
   }
 
-  .feedback__item-author-name {
+  .feedback__item-author-name,
+  .events__speaker-name {
     font-weight: 600;
     line-height: 0.75lh;
   }
