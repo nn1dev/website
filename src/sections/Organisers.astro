@@ -6,8 +6,8 @@ import Section from "../components/Section.astro";
 import { getEntry } from "astro:content";
 
 const organisers = await Promise.all([
-  getEntry("member", "pawel-grzybek"),
-  getEntry("member", "darrn-sharp"),
+  getEntry("members", "pawel-grzybek"),
+  getEntry("members", "darrn-sharp"),
 ]);
 
 interface Contributor {

@@ -30,7 +30,7 @@ const events = defineCollection({
             })
             .strict(),
         ),
-        speakers: z.array(reference("member")),
+        speakers: z.array(reference("members")),
         images: z
           .array(
             z
@@ -56,7 +56,7 @@ const events = defineCollection({
       .strict(),
 });
 
-const member = defineCollection({
+const members = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/data/members" }),
   schema: ({ image }) =>
     z
@@ -118,4 +118,4 @@ const feedback = defineCollection({
       .strict(),
 });
 
-export const collections = { events, member, spotlight, feedback };
+export const collections = { events, members, spotlight, feedback };
