@@ -20,7 +20,7 @@
 
 ::target-text {
   background-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
-  color: var(--color-text);
+  color: var(--color-fg);
 }
 
 /* high chance that this causes a lot of Sentry errors,
