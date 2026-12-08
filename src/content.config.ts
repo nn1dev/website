@@ -73,6 +73,7 @@ const members = defineCollection({
         urlInstagram: z.url().optional(),
         urlTwitter: z.url().optional(),
         urlHuggingFace: z.url().optional(),
+        urlCodePen: z.url().optional(),
         urlYouTube: z.url().optional(),
         urlThreads: z.url().optional(),
         urlNuGet: z.url().optional(),

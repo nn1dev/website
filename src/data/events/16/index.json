@@ -2,7 +2,7 @@
   "id": 16,
   "ogImage": "./og.jpg",
   "draft": true,
-  "name": "#16: \"Charts in HTML and CSS\" by Keith Cirkel and \"TBC\" by Adio Mojeed",
+  "name": "#16: \"Charts in HTML and CSS\" by Keith Cirkel and \"Déjà Viewport: Designing for Dual Screen Devices\" by Stephanie Stimac",
   "description": "TBC",
   "dateStart": "2027-03-25T18:00Z",
   "dateEnd": "2027-03-25T20:00Z",
@@ -32,8 +32,9 @@
     {
       "dateStart": "2027-03-25T19:15Z",
       "dateEnd": "2027-03-25T19:45Z",
-      "title": "\"TBC\" by Adio Mojeed"
+      "title": "\"Déjà Viewport: Designing for Dual Screen Devices\" by Stephanie Stimac",
+      "description": "Four years ago, the Surface Duo pushed web developers to think about a screen with a seam down the middle. Now, with the iPhone Duo, dual-screen design is back, and this time it’s in a lot more pockets. This talk revisits the lessons from the first wave of dual-screen devices, looks at how the web platform has caught up since, including CSS and JavaScript APIs for detecting and laying out across viewport segments, and offers practical patterns for designing layouts that work whether your content spans one screen, two, or the fold in between."
     }
   ],
-  "speakers": ["adio-mojeed"]
+  "speakers": ["keith-cirkel", "stephanie-stimac"]
 }

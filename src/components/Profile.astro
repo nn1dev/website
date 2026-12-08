@@ -14,6 +14,7 @@ interface Props {
   urlInstagram?: string | undefined;
   urlBluesky?: string | undefined;
   urlHuggingFace?: string | undefined;
+  urlCodePen?: string | undefined;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   urlInstagram,
   urlBluesky,
   urlHuggingFace,
+  urlCodePen,
 } = Astro.props;
 ---
 
@@ -45,62 +47,51 @@ const {
     <p class="profile__role">{role}</p>
     {bio && <p class="profile__bio">{bio}</p>}
     <ul class="profile__list">
-      {
-        urlWebsite && (
-          <li class="profile__list-item">
-            Website: <a href={urlWebsite}>{urlWebsite}</a>
-          </li>
-        )
-      }
-      {
-        urlGitHub && (
-          <li class="profile__list-item">
-            GitHub: <a href={urlGitHub}>{urlGitHub}</a>
-          </li>
-        )
-      }
-      {
-        urlMastodon && (
-          <li class="profile__list-item">
-            Mastodon: <a href={urlMastodon}>{urlMastodon}</a>
-          </li>
-        )
-      }
-      {
-        urlBluesky && (
-          <li class="profile__list-item">
-            Bluesky: <a href={urlBluesky}>{urlBluesky}</a>
-          </li>
-        )
-      }
-      {
-        urlLinkedIn && (
-          <li class="profile__list-item">
-            LinkedIn: <a href={urlLinkedIn}>{urlLinkedIn}</a>
-          </li>
-        )
-      }
-      {
-        urlTwitter && (
-          <li class="profile__list-item">
-            Twitter: <a href={urlTwitter}>{urlTwitter}</a>
-          </li>
-        )
-      }
-      {
-        urlInstagram && (
-          <li class="profile__list-item">
-            Instagram: <a href={urlInstagram}>{urlInstagram}</a>
-          </li>
-        )
-      }
-      {
-        urlHuggingFace && (
-          <li class="profile__list-item">
-            Hugging Face: <a href={urlHuggingFace}>{urlHuggingFace}</a>
-          </li>
-        )
-      }
+      {urlWebsite && (
+        <li class="profile__list-item">
+          Website: <a href={urlWebsite}>{urlWebsite}</a>
+        </li>
+      )}
+      {urlGitHub && (
+        <li class="profile__list-item">
+          GitHub: <a href={urlGitHub}>{urlGitHub}</a>
+        </li>
+      )}
+      {urlMastodon && (
+        <li class="profile__list-item">
+          Mastodon: <a href={urlMastodon}>{urlMastodon}</a>
+        </li>
+      )}
+      {urlBluesky && (
+        <li class="profile__list-item">
+          Bluesky: <a href={urlBluesky}>{urlBluesky}</a>
+        </li>
+      )}
+      {urlLinkedIn && (
+        <li class="profile__list-item">
+          LinkedIn: <a href={urlLinkedIn}>{urlLinkedIn}</a>
+        </li>
+      )}
+      {urlTwitter && (
+        <li class="profile__list-item">
+          Twitter: <a href={urlTwitter}>{urlTwitter}</a>
+        </li>
+      )}
+      {urlInstagram && (
+        <li class="profile__list-item">
+          Instagram: <a href={urlInstagram}>{urlInstagram}</a>
+        </li>
+      )}
+      {urlHuggingFace && (
+        <li class="profile__list-item">
+          Hugging Face: <a href={urlHuggingFace}>{urlHuggingFace}</a>
+        </li>
+      )}
+      {urlCodePen && (
+        <li class="profile__list-item">
+          CodePen: <a href={urlCodePen}>{urlCodePen}</a>
+        </li>
+      )}
     </ul>
   </div>
 </div>
