@@ -21,6 +21,9 @@ export default defineConfig({
     prerenderEnvironment: "node",
     inspectorPort: false,
   }),
+  build: {
+    inlineStylesheets: 'always'
+  },
   env: {
     schema: {
       API_URL: envField.string({
